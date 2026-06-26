@@ -1,0 +1,331 @@
+/* =============================================
+   style.css — Système de Gestion de Bibliothèque
+   Licence 2 Informatique — Projet Back-End
+   ============================================= */
+
+/* ── 1. RESET ET BASE ─────────────────────────── */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── 2. EN-TÊTE ───────────────────────────────── */
+header {
+    background: linear-gradient(135deg, #1a237e, #1565c0);
+    color: white;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 0.85rem;
+    color: #bbdefb;
+    display: block;
+    margin-top: 4px;
+}
+
+/* ── 3. CONTENU PRINCIPAL ─────────────────────── */
+main {
+    flex: 1;
+    padding: 30px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ── 4. BOUTONS ───────────────────────────────── */
+.btn {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    color: white;
+    background-color: #546e7a;
+    transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-ajouter { background-color: #2e7d32; }
+.btn-edit    { background-color: #1565c0; }
+.btn-del     { background-color: #c62828; }
+
+/* ── 5. ALERTES ───────────────────────────────── */
+.alerte {
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.alerte-succes {
+    background-color: #e8f5e9;
+    border-left: 4px solid #2e7d32;
+    color: #1b5e20;
+}
+
+.alerte-erreur {
+    background-color: #ffebee;
+    border-left: 4px solid #c62828;
+    color: #b71c1c;
+}
+
+.alerte ul {
+    margin: 6px 0 0 20px;
+}
+
+.alerte li {
+    margin-top: 4px;
+}
+
+/* ── 6. CARTES STATISTIQUES ───────────────────── */
+.stats {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 8px;
+    padding: 16px 24px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    min-width: 130px;
+    border-top: 3px solid #1565c0;
+}
+
+.stat-nombre {
+    display: block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1565c0;
+}
+
+.stat-label {
+    display: block;
+    font-size: 12px;
+    color: #78909c;
+    margin-top: 4px;
+}
+
+/* ── 7. TABLEAU ───────────────────────────────── */
+.table-wrapper {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(90deg, #1a237e, #1565c0);
+    color: white;
+}
+
+th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+td {
+    padding: 12px 16px;
+    font-size: 14px;
+    border-bottom: 1px solid #eceff1;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8faff;
+}
+
+tbody tr:hover {
+    background-color: #e3f2fd;
+    transition: background 0.15s;
+}
+
+/* Badges de genre */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    background: #e3f2fd;
+    color: #1565c0;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Colonne actions */
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.actions .btn {
+    font-size: 12px;
+    padding: 6px 12px;
+}
+
+/* ── 8. MESSAGE CATALOGUE VIDE ────────────────── */
+.vide {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    color: #78909c;
+}
+
+.vide p {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* ── 9. FORMULAIRES ───────────────────────────── */
+.form-container {
+    background: white;
+    padding: 36px;
+    border-radius: 10px;
+    max-width: 580px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 13px;
+    color: #1a237e;
+    margin-bottom: 6px;
+}
+
+.requis {
+    color: #c62828;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="number"] {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid #b0bec5;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+    background: white;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    align-items: center;
+}
+
+.form-actions .btn {
+    padding: 11px 24px;
+    font-size: 14px;
+}
+
+/* ── 10. PIED DE PAGE ─────────────────────────── */
+footer {
+    text-align: center;
+    padding: 16px;
+    background: #1a237e;
+    color: #7986cb;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+/* ── 11. RESPONSIVE (mobile) ──────────────────── */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 20px;
+        text-align: center;
+    }
+
+    main {
+        padding: 20px 16px;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    th, td {
+        padding: 10px 10px;
+    }
+}
